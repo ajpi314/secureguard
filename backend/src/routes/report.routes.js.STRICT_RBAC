@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { getCloudReport } from '../controllers/reportController.js';
+import { requireRole, authMiddleware } from '../middleware/auth.js';
+
+const router = Router();
+
+router.use(authMiddleware);
+
+// VERSIÓN STRICT: HR NO tiene acceso a reports
+router.get('/cloud', requireRole(['ADMIN', 'ANALYST', 'SUPERADMIN', 'USER']), getCloudReport);
+
+export default router;

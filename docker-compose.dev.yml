@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: secureguard-postgres
+    environment:
+      POSTGRES_USER: secureguard
+      POSTGRES_PASSWORD: secureguard_password
+      POSTGRES_DB: secureguard_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - secureguard-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secureguard -d secureguard_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: secureguard-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - secureguard-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: secureguard-backend
+    environment:
+      PORT: 4000
+      NODE_ENV: development
+      DB_PROVIDER: postgres
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: secureguard
+      DB_PASSWORD: secureguard_password
+      DB_NAME: secureguard_db
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_SECRET: secureguard-enterprise-secret
+      API_KEY: changeme-api-key
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - secureguard-net
+    command: npm run dev
+
+networks:
+  secureguard-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:

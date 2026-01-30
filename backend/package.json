@@ -1,0 +1,52 @@
+{
+  "name": "secureguard-backend",
+  "version": "0.1.0",
+  "description": "MVP backend API for SecureGuard data-leak detection and productivity monitoring.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "verify:audit": "node verify_audit.js",
+    "verify:all": "node verify_all.js",
+    "monitor": "node monitor.js",
+    "backup": "node -e 'import(\"./src/services/backupService.js\").then(m => m.runBackup())'",
+    "cleanup": "node -e 'import(\"./src/services/cleanupService.js\").then(m => m.runCleanup())'",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^7.0.12",
+    "pg": "^8.12.0",
+    "redis": "^5.10.0",
+    "sqlite3": "^5.1.7",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "xss-clean": "^0.1.4"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.4.0",
+    "@stryker-mutator/jest-runner": "^9.4.0",
+    "artillery": "^2.0.27",
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2"
+  },
+  "lint-staged": {
+    "src/**/*.js": [
+      "npm test -- --bail --findRelatedTests"
+    ]
+  }
+}

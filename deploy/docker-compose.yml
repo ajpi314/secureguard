@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-secureguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secureguard}
+      POSTGRES_DB: ${POSTGRES_DB:-secureguard}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/backend.Dockerfile
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      DB_PROVIDER: postgres
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-secureguard}
+      PGUSER: ${POSTGRES_USER:-secureguard}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-secureguard}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-secureguard}:${POSTGRES_PASSWORD:-secureguard}@db:5432/${POSTGRES_DB:-secureguard}
+      API_KEY: ${API_KEY:-changeme-api-key}
+      JWT_SECRET: ${JWT_SECRET:-secureguard-dev-secret}
+      JWT_ISSUER: ${JWT_ISSUER:-secureguard}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-secureguard-dashboard}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-8}
+      PASSWORD_SALT: ${PASSWORD_SALT:-secureguard-salt}
+      PASSWORD_HASH_ITERATIONS: ${PASSWORD_HASH_ITERATIONS:-120000}
+      PASSWORD_HASH_KEYLEN: ${PASSWORD_HASH_KEYLEN:-32}
+      PASSWORD_HASH_DIGEST: ${PASSWORD_HASH_DIGEST:-sha256}
+      DEFAULT_COMPANY_API_KEY: ${DEFAULT_COMPANY_API_KEY:-}
+      ALERT_EMAIL: ${ALERT_EMAIL:-alerts@example.com}
+      ALERT_FROM: ${ALERT_FROM:-alerts@secureguard.local}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_WEBHOOK_TYPE: ${ALERT_WEBHOOK_TYPE:-slack}
+      SMTP_HOST: ${SMTP_HOST:-127.0.0.1}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-}
+      SMTP_TLS_REJECT_UNAUTHORIZED: ${SMTP_TLS_REJECT_UNAUTHORIZED:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      TRUST_PROXY_IPS: ${TRUST_PROXY_IPS:-127.0.0.1,::1}
+      MTLS_ENFORCE: ${MTLS_ENFORCE:-false}
+      MTLS_HEADER: ${MTLS_HEADER:-x-ssl-client-verify}
+      MTLS_HEADER_VALUE: ${MTLS_HEADER_VALUE:-SUCCESS}
+      BACKUP_DIR: /data/backups
+      DOWNLOADS_DIR: /data/downloads
+      AGENT_MANIFEST_PATH: /data/agent-manifest.json
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4000}
+      MIN_CONNECTION_CONFIDENCE: ${MIN_CONNECTION_CONFIDENCE:-0.5}
+      MIN_DOMAIN_CONFIDENCE: ${MIN_DOMAIN_CONFIDENCE:-0.6}
+    volumes:
+      - backend_data:/data
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/dockerfiles/web.Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:4000}
+        VITE_API_KEY: ${VITE_API_KEY:-changeme-api-key}
+        VITE_USE_MOCKS: ${VITE_USE_MOCKS:-false}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
+  backend_data:

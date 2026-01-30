@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs
+dashboard/dist
+backend/dist
+
+# Local data & backups
+backend/data
+backups
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.tgz
+*.tar.gz
+
+# Secrets
+*.pem
+*.key
+*.crt
+.env
+.env.*
+
+# VCS
+.git
+.gitignore
+
+# Logs
+*.log
+
+# Reports
+dashboard/playwright-report

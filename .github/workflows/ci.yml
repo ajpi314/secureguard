@@ -1,0 +1,115 @@
+name: SecureGuard CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build & Unit Tests
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x]
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        cache-dependency-path: '**/package-lock.json'
+
+    # Backend
+    - name: Install Backend Dependencies
+      run: |
+        cd backend
+        npm ci
+
+    - name: Backend Lint
+      run: |
+        cd backend
+        npm run lint --if-present
+
+    - name: Backend Tests
+      run: |
+        cd backend
+        npm test --if-present
+      env:
+        NODE_ENV: test
+        DB_PROVIDER: sqlite
+        DB_PATH: ':memory:'
+
+    # Frontend
+    - name: Install Frontend Dependencies
+      run: |
+        cd dashboard
+        npm ci
+
+    - name: Frontend Build
+      run: |
+        cd dashboard
+        npm run build
+
+    - name: Frontend Unit Tests
+      run: |
+        cd dashboard
+        npm test -- --watchAll=false
+
+  e2e-test:
+    name: Playwright E2E
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.41.0-jammy
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Use Node.js 18
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+        cache: 'npm'
+        cache-dependency-path: '**/package-lock.json'
+
+    - name: Install Dependencies
+      run: |
+        cd dashboard
+        npm ci
+        cd ../backend
+        npm ci
+
+    - name: Run Playwright Tests
+      run: |
+        cd dashboard
+        npx playwright test
+      env:
+        CI: true
+        VITE_USE_MOCKS: true # Use mocks for stability in CI
+
+    - uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: playwright-report
+        path: dashboard/playwright-report/
+        retention-days: 30
+
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Audit Backend
+      run: |
+        cd backend
+        npm audit --audit-level=high
+    - name: Audit Frontend
+      run: |
+        cd dashboard
+        npm audit --audit-level=high

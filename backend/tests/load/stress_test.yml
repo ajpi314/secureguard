@@ -1,0 +1,38 @@
+
+config:
+  target: "http://localhost:3001"
+  phases:
+    - duration: 10
+      arrivalRate: 5
+      name: Warm up
+    - duration: 20
+      arrivalRate: 5
+      rampTo: 50
+      name: Ramp up load
+    - duration: 30
+      arrivalRate: 50
+      name: Sustained load
+  defaults:
+    headers:
+      x-api-key: "changeme-api-key"
+      Content-Type: "application/json"
+scenarios:
+  - flow:
+      - post:
+          url: "/api/telemetry"
+          json:
+            deviceId: "load-test-{{ $randomString() }}"
+            companyId: "org-1"
+            hostname: "load-test-host"
+            username: "stress-user"
+            os: "Windows 10"
+            agentVersion: "1.0.0"
+            metrics:
+              deltaSent: "{{ $randomNumber(100, 5000) }}"
+              deltaRecv: "{{ $randomNumber(100, 5000) }}"
+            topProcesses: 
+              - pid: 1234
+                name: "chrome.exe"
+                cpu: 5.5
+                mem: 200
+            connections: []

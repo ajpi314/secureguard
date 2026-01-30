@@ -1,0 +1,31 @@
+
+config:
+  target: "http://localhost:4000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm up"
+    - duration: 60
+      arrivalRate: 20
+      rampTo: 50
+      name: "Ramp up load"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+      x-api-key: "a57ef7de031dffbfd3faf9900011a2f9b65b2a81d725f3f703b8df42b6c72107"
+
+scenarios:
+  - name: "Telemetry Ingestion"
+    flow:
+      - post:
+          url: "/api/telemetry"
+          json:
+            deviceId: "load-test-{{$randomString()}}"
+            companyId: "org-default"
+            metrics:
+              cpu: "{{$randomNumber(10, 90)}}"
+              ram: "{{$randomNumber(20, 80)}}"
+            connections: []
+          expect:
+            - statusCode: 200
+            - contentType: json

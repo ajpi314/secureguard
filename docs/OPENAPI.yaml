@@ -1,0 +1,343 @@
+openapi: 3.0.3
+info:
+  title: SecureGuard API
+  version: 0.1.0
+  description: MVP API for telemetry ingestion, alerts, and schedules.
+servers:
+  - url: http://localhost:4000
+security:
+  - ApiKeyAuth: []
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  time:
+                    type: string
+  /api/policies:
+    get:
+      summary: List detection policies
+      security: []
+      responses:
+        '200':
+          description: Policy list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  rules:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        description:
+                          type: string
+                        score:
+                          type: number
+                  threshold:
+                    type: number
+  /api/devices:
+    get:
+      summary: List devices
+      responses:
+        '200':
+          description: Devices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  devices:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Device'
+  /api/alerts:
+    get:
+      summary: List alerts
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [active, investigating, resolved]
+      responses:
+        '200':
+          description: Alerts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  alerts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Alert'
+  /api/alerts/{id}/status:
+    post:
+      summary: Update alert status
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [active, investigating, resolved]
+                user:
+                  type: string
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+  /api/devices/{id}/schedule:
+    post:
+      summary: Update device schedule
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceConfig'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  attendanceConfig:
+                    $ref: '#/components/schemas/AttendanceConfig'
+  /api/attendance/events:
+    post:
+      summary: Report attendance events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceEvent'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  alerts:
+                    type: array
+                    items:
+                      type: string
+  /api/telemetry:
+    post:
+      summary: Ingest telemetry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TelemetryPayload'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  riskScore:
+                    type: number
+                  factors:
+                    type: array
+                    items:
+                      type: object
+                  alertId:
+                    type: string
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+  schemas:
+    AttendanceConfig:
+      type: object
+      properties:
+        shiftStart:
+          type: string
+          example: '09:00'
+        shiftEnd:
+          type: string
+          example: '18:00'
+        lunchStart:
+          type: string
+          example: '13:00'
+        lunchDuration:
+          type: number
+          example: 60
+    AttendanceEvent:
+      type: object
+      properties:
+        deviceId:
+          type: string
+        type:
+          type: string
+          enum: [arrival, lunch_end]
+        arrivalAt:
+          type: string
+        durationMinutes:
+          type: number
+    ProcessInfo:
+      type: object
+      properties:
+        pid:
+          type: number
+        name:
+          type: string
+        bytesSent:
+          type: number
+        bytesRecv:
+          type: number
+        isSuspicious:
+          type: boolean
+        category:
+          type: string
+    NetworkConn:
+      type: object
+      properties:
+        remoteIp:
+          type: string
+        domain:
+          type: string
+        port:
+          type: number
+        bytesSent:
+          type: number
+        isNew:
+          type: boolean
+        timestamp:
+          type: string
+    TelemetryPayload:
+      type: object
+      required: [deviceId]
+      properties:
+        deviceId:
+          type: string
+        companyId:
+          type: string
+        hostname:
+          type: string
+        username:
+          type: string
+        os:
+          type: string
+        agentVersion:
+          type: string
+        status:
+          type: string
+        bytesSentTotal:
+          type: number
+        bytesRecvTotal:
+          type: number
+        topProcesses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProcessInfo'
+        connections:
+          type: array
+          items:
+            $ref: '#/components/schemas/NetworkConn'
+        attendanceConfig:
+          $ref: '#/components/schemas/AttendanceConfig'
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        deviceId:
+          type: string
+        ts:
+          type: number
+        severity:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        ackBy:
+          type: string
+        ackAt:
+          type: number
+        score:
+          type: number
+        details:
+          type: object
+    Device:
+      type: object
+      properties:
+        id:
+          type: string
+        companyId:
+          type: string
+        hostname:
+          type: string
+        username:
+          type: string
+        os:
+          type: string
+        agentVersion:
+          type: string
+        status:
+          type: string
+        lastSeen:
+          type: number
+        riskScore:
+          type: number
+        attendanceConfig:
+          $ref: '#/components/schemas/AttendanceConfig'
+        bytesSentTotal:
+          type: number
+        bytesRecvTotal:
+          type: number
+        lastTelemetryAt:
+          type: number

@@ -1,0 +1,326 @@
+﻿node.exe : npm verbose cli C:\nvm4w\nodejs\node.exe 
+C:\nvm4w\nodejs\node_modules\npm\bin\npm-cli.js
+En C:\nvm4w\nodejs\npm.ps1: 16 Carácter: 5
++     & "$basedir/node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" 
+...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm verbose cli...\bin\npm-c 
+   li.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm info using npm@11.6.2
+npm info using node@v22.20.0
+npm verbose title npm test
+npm verbose argv "test" "--loglevel" "verbose"
+npm verbose logfile logs-max:10 
+dir:C:\Users\edu\AppData\Local\npm-cache\_logs\2026-01-29T17_05_52_399Z-
+npm verbose logfile C:\Users\edu\AppData\Local\npm-cache\_logs\2026-01-29T
+17_05_52_399Z-debug-0.log
+
+> secureguard-backend@0.1.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js
+
+(node:9360) ExperimentalWarning: VM Modules is an experimental feature 
+and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.log
+    [DB] Connected to SQLite at C:\Users\edu\Documents\trabajos AGILIZAPRO\trabajos oficiales\SecureGuard\backend\data\secureguard-test-9360.db
+
+      at Database.<anonymous> (src/config/db.js:27:22)
+
+2026-01-29T17:05:54.400Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"99709c13-52ea-42d7-9e08-6dd8b65e662c","ip":"::ffff:127.0.0.1","status":200,"durationMs":26}
+2026-01-29T17:05:54.414Z [[32minfo[39m]: POST /api/companies {"correlationId":"6bc83974-7c78-4765-bddc-c4e76fe9c6c4","ip":"::ffff:127.0.0.1","status":200,"durationMs":3}
+2026-01-29T17:05:54.439Z [[32minfo[39m]: POST /api/users {"correlationId":"78c09ca0-f1a0-41bc-9324-e9e53d20a1c0","ip":"::ffff:127.0.0.1","status":200,"durationMs":20}
+2026-01-29T17:05:54.463Z [[32minfo[39m]: POST /api/users {"correlationId":"d6f70a4a-196c-42ef-9123-061e9b1ca1c8","ip":"::ffff:127.0.0.1","status":200,"durationMs":20}
+2026-01-29T17:05:54.488Z [[32minfo[39m]: POST /api/users {"correlationId":"a7dad872-3862-4c66-a3ff-290042274f24","ip":"::ffff:127.0.0.1","status":200,"durationMs":20}
+2026-01-29T17:05:54.512Z [[32minfo[39m]: POST /api/users {"correlationId":"b8e92684-2958-45ae-8106-c75e57d4b47e","ip":"::ffff:127.0.0.1","status":200,"durationMs":20}
+2026-01-29T17:05:54.537Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"c144dc26-3e96-4201-a227-56017ab3740f","ip":"::ffff:127.0.0.1","status":200,"durationMs":21}
+2026-01-29T17:05:54.559Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"c22f9ff4-0953-4cbf-a79d-bb70ac7342a1","ip":"::ffff:127.0.0.1","status":200,"durationMs":19}
+2026-01-29T17:05:54.585Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"d47addbd-36cc-42b1-880c-07ad5df2b427","ip":"::ffff:127.0.0.1","status":200,"durationMs":21}
+2026-01-29T17:05:54.591Z [[32minfo[39m]: GET /api/users {"correlationId":"3bb17e80-bea5-46ff-a5cd-52060e43a280","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:54.596Z [[32minfo[39m]: GET /api/users {"correlationId":"dbd58d8e-30ef-4ca2-814e-422d14c63a45","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:54.599Z [[32minfo[39m]: GET /api/reports/cloud {"correlationId":"bb2036cd-872b-4529-841e-429bc13fe3da","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:54.607Z [[32minfo[39m]: GET /api/reports/cloud {"correlationId":"986c3faf-5603-4106-b61c-c567c4281ee5","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:54.611Z [[32minfo[39m]: POST /api/users {"correlationId":"1cdbf5c0-4611-496e-881f-1c668ef0fe0b","ip":"::ffff:127.0.0.1","status":403,"durationMs":1}
+2026-01-29T17:05:54.620Z [[32minfo[39m]: POST /api/telemetry {"correlationId":"90aceeeb-6f87-4053-b15e-b2b39366e01e","ip":"::ffff:127.0.0.1","status":200,"durationMs":6}
+2026-01-29T17:05:54.625Z [[32minfo[39m]: GET /api/devices?companyId=org-577c2def-95bd-47f5-b9ba-53745c0b0397 {"correlationId":"752a37b0-2c1d-45e1-911c-5913d815d6ea","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:54.635Z [[32minfo[39m]: POST /api/telemetry {"correlationId":"fed70674-4200-4747-8107-a2aaa3a7e924","ip":"::ffff:127.0.0.1","status":200,"durationMs":6}
+2026-01-29T17:05:54.640Z [[32minfo[39m]: GET /api/alerts?companyId=org-577c2def-95bd-47f5-b9ba-53745c0b0397 {"correlationId":"b7880f8e-2285-4ad1-9af8-b74bfa570bc5","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+FAIL tests/full_system.test.js
+  SecureGuard Full System Automation
+    1. Setup & Authentication
+      ÔêÜ should login as RED TEAM Superadmin (55 ms)
+      ÔêÜ should create a Test Enterprise Company (9 ms)
+      ÔêÜ should create role-based users (97 ms)
+      ÔêÜ should login with new users to get tokens (73 ms)
+    2. RBAC Policies
+      ÔêÜ ADMIN should list users (5 ms)
+      ├ù HR should list users but NOT view reports (9 ms)
+      ÔêÜ ANALYST should view reports but NOT create users (9 ms)
+    3. Telemetry Integration
+      ÔêÜ should ingest valid agent telemetry (9 ms)
+      ÔêÜ should display the device in the dashboard (5 ms)
+    4. Security Alerts (Red Team)
+      ÔêÜ should generate an alert for Anomalous Traffic (9 ms)
+      ÔêÜ should persist the alert and be viewable by Admin (5 ms)
+
+  ÔùÅ SecureGuard Full System Automation ÔÇ║ 2. RBAC Policies ÔÇ║ HR 
+should list users but NOT view reports
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 200
+
+    [0m [90m 103 |[39m
+     [90m 104 |[39m             [36mconst[39m reportRes [33m=[39m 
+[36mawait[39m request(app)[33m.[39m[36mget[39m([32m'/api/reports/cl
+oud'[39m)[33m.[39m[36mset[39m([32m'Authorization'[39m[33m,[39m 
+[32m`Bearer ${hrToken}`[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 105 |[39m             expect(reportRes[33m
+.[39mstatusCode)[33m.[39mtoBe([35m403[39m)[33m;[39m
+     [90m     |[39m                                          
+[31m[1m^[22m[39m
+     [90m 106 |[39m         })[33m;[39m
+     [90m 107 |[39m
+     [90m 108 |[39m         [90m// ANALYST: Can View Reports, NO User 
+Creation[39m[0m
+
+      at Object.<anonymous> (tests/full_system.test.js:105:42)
+
+2026-01-29T17:05:55.086Z [[32minfo[39m]: POST /api/companies {"correlationId":"a7168eef-94b3-4ed2-bf9e-dc7e82bcfb76","ip":"::ffff:127.0.0.1","status":200,"durationMs":3}
+2026-01-29T17:05:55.115Z [[32minfo[39m]: POST /api/users {"correlationId":"709c577d-c814-4f72-9ac3-f3586259509c","ip":"::ffff:127.0.0.1","status":200,"durationMs":20}
+FAIL src/tests/onboarding_flow.integration.test.js
+  Onboarding Flow Integration
+    ├ù Full Onboarding Journey (26 ms)
+    ÔêÜ HR User cannot create a User for DIFFERENT company (24 ms)
+
+  ÔùÅ Onboarding Flow Integration ÔÇ║ Full Onboarding Journey
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 200
+
+    [0m [90m 91 |[39m
+     [90m 92 |[39m         [90m// Assert creation[39m
+    [31m[1m>[22m[39m[90m 93 |[39m         expect(resCompany[33m.[3
+9mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m    |[39m                                   
+[31m[1m^[22m[39m
+     [90m 94 |[39m         
+expect(mockDbRun)[33m.[39mtoHaveBeenCalled()[33m;[39m
+     [90m 95 |[39m
+     [90m 96 |[39m         [90m// STEP 2: Superadmin creates the 
+initial HR/Admin user for that company[39m[0m
+
+      at Object.<anonymous> 
+(src/tests/onboarding_flow.integration.test.js:93:35)
+
+  console.log
+    [DB] Connected to SQLite at C:\Users\edu\Documents\trabajos AGILIZAPRO\trabajos oficiales\SecureGuard\backend\data\secureguard-test-9360.db
+
+      at Database.<anonymous> (src/config/db.js:27:22)
+
+2026-01-29T17:05:55.715Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"2bcb0cb7-66c3-43fc-891e-890d1b450152","ip":"::ffff:127.0.0.1","status":200,"durationMs":23}
+2026-01-29T17:05:55.724Z [[32minfo[39m]: POST /api/companies {"correlationId":"1e2e76e9-fa5c-4145-95b5-c6e999ba81fd","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+2026-01-29T17:05:55.730Z [[32minfo[39m]: POST /api/companies {"correlationId":"084e41dd-60b1-432f-b814-10976f74ac36","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+2026-01-29T17:05:55.737Z [[32minfo[39m]: GET /api/audit?companyId=org-d0e7a77b-8baf-4339-a2ba-28e0103469e8 {"correlationId":"e934d54a-7938-4f01-adeb-635b3f4c40be","ip":"::ffff:127.0.0.1","status":200,"durationMs":3}
+2026-01-29T17:05:55.743Z [[32minfo[39m]: PUT /api/companies/org-d0e7a77b-8baf-4339-a2ba-28e0103469e8/reports {"correlationId":"c8dd4f0f-6353-497c-a4d2-34b8469a68df","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+2026-01-29T17:05:55.751Z [[32minfo[39m]: GET /api/companies?companyId=org-d0e7a77b-8baf-4339-a2ba-28e0103469e8 {"correlationId":"a358878d-3e37-483f-969f-755801c63812","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:55.756Z [[32minfo[39m]: GET /api/audit?companyId=org-d0e7a77b-8baf-4339-a2ba-28e0103469e8 {"correlationId":"ae4a7dca-5fbe-45b6-a3c1-08f4bc11b7ae","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+PASS src/tests/company_config.test.js
+  Company Configuration & Audit Integration
+    1. Setup & Authentication
+      ÔêÜ should login as Superadmin (39 ms)
+      ÔêÜ should create a Test Company (7 ms)
+    2. Teams Webhook Configuration
+      ÔêÜ should update Teams Webhook settings (5 ms)
+      ÔêÜ should create an audit log for Teams update (8 ms)
+    3. Automated Reports Configuration
+      ÔêÜ should update Report settings (5 ms)
+      ÔêÜ should persist report settings (8 ms)
+      ÔêÜ should create an audit log for Reports update (5 ms)
+
+  console.log
+    [DB] Connected to SQLite at C:\Users\edu\Documents\trabajos AGILIZAPRO\trabajos oficiales\SecureGuard\backend\data\secureguard-test-9360.db
+
+      at Database.<anonymous> (src/config/db.js:27:22)
+
+2026-01-29T17:05:56.323Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"6864e30f-0cbd-4ce1-b996-bd014f441246","ip":"::ffff:127.0.0.1","status":200,"durationMs":23}
+2026-01-29T17:05:56.350Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"9c6e5f0d-fbe7-470c-93b0-f21fe0b18c90","ip":"::ffff:127.0.0.1","status":401,"durationMs":20}
+PASS __tests__/auth.test.js
+  Auth Endpoints
+    ÔêÜ should login successfully with Superadmin credentials (40 ms)
+    ÔêÜ should reject invalid credentials (23 ms)
+    ÔêÜ should enforce rate limits on login
+
+2026-01-29T17:05:56.874Z [[32minfo[39m]: GET /api/telemetry/health-check-public {"correlationId":"8182da1c-7b4a-4c48-b719-c7953457fed9","ip":"::ffff:127.0.0.1","status":404,"durationMs":3}
+2026-01-29T17:05:56.885Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"3175f885-ef60-4b69-a865-e6a6fbbaff54","ip":"::ffff:127.0.0.1","status":401,"durationMs":1}
+2026-01-29T17:05:56.897Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"60cb0916-744b-49d4-887e-6f0be57e32fd","ip":"::ffff:127.0.0.1","status":500,"durationMs":7}
+2026-01-29T17:05:56.901Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"41615024-0fc1-4f61-b300-d0ca533f786f","ip":"::ffff:127.0.0.1","status":401,"durationMs":0}
+PASS tests/chaos/chaos.test.js
+  Chaos Engineering: Database Capability Loss ­ƒî¬´©Å
+    ÔêÜ Scenario 1: System is HEALTHY initially (26 ms)
+    ÔêÜ Scenario 2: Database EXPLODES (Simulated Failure) (10 ms)
+    ÔêÜ Scenario 3: Database RECOVERS (Self-Healing) (3 ms)
+
+  console.log
+    [DB] Connected to SQLite at C:\Users\edu\Documents\trabajos AGILIZAPRO\trabajos oficiales\SecureGuard\backend\data\secureguard-test-9360.db
+
+      at Database.<anonymous> (src/config/db.js:27:22)
+
+2026-01-29T17:05:57.433Z [[32minfo[39m]: GET /api/health {"correlationId":"588a03ba-9bf5-4762-8ce6-5bf7e54381fd","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+2026-01-29T17:05:57.440Z [[32minfo[39m]: GET /api/health {"correlationId":"95e0b2f7-6a55-4318-9408-6863a2d2106c","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:57.450Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"694e36bd-d52a-476b-a615-358daa7a3250","ip":"::ffff:127.0.0.1","status":401,"durationMs":1}
+2026-01-29T17:05:57.454Z [[32minfo[39m]: POST /api/auth/login {"correlationId":"5a0b1cf8-0fd8-4da4-8fc4-b16d2166de40","ip":"::ffff:127.0.0.1","status":400,"durationMs":0}
+PASS tests/security.test.js
+  Security Hardening Tests
+    HTTP Headers (Helmet)
+      ÔêÜ should set security headers (14 ms)
+      ÔêÜ should hide X-Powered-By (4 ms)
+    XSS Protection (xss-clean)
+      ÔêÜ should sanitize input containing scripts (10 ms)
+    NoSQL Injection (express-mongo-sanitize)
+      ÔêÜ should remove $ keys from body (4 ms)
+
+2026-01-29T17:05:57.819Z [[32minfo[39m]: PUT /api/company-policies/org-default {"correlationId":"d79b05af-7ccb-4cf5-b641-a3b8c2a6de34","ip":"::ffff:127.0.0.1","status":200,"durationMs":4}
+2026-01-29T17:05:57.829Z [[32minfo[39m]: PUT /api/company-policies/org-default {"correlationId":"f51ee1db-57d7-4e86-8bc3-8d2b8dd0b8eb","ip":"::ffff:127.0.0.1","status":200,"durationMs":2}
+2026-01-29T17:05:57.834Z [[32minfo[39m]: PUT /api/company-policies/org-default {"correlationId":"3d5f11c9-b157-4a53-8b8b-f8d872b0da0d","ip":"::ffff:127.0.0.1","status":400,"durationMs":1}
+PASS src/tests/policy.integration.test.js
+  Policy Integration API
+    ÔêÜ should persist suspiciousProcesses and cloudDomains via PUT 
+/api/company-policies/:id/policy-config (25 ms)
+    ÔêÜ should accept CSV string and convert to array (6 ms)
+    ÔêÜ should return 400 if no valid fields provided (5 ms)
+
+2026-01-29T17:05:58.226Z [[32minfo[39m]: GET /api/users {"correlationId":"0073a471-1c5e-4886-b967-c48b0b2a346b","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:58.233Z [[32minfo[39m]: GET /api/users {"correlationId":"eb7bf814-5cc0-48da-9bec-34c20c93e6c6","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+2026-01-29T17:05:58.237Z [[32minfo[39m]: GET /api/users?companyId=comp-B {"correlationId":"abef49b8-c01f-43ca-a0bc-fd52c7cf1504","ip":"::ffff:127.0.0.1","status":200,"durationMs":0}
+2026-01-29T17:05:58.241Z [[32minfo[39m]: GET /api/telemetry/summary {"correlationId":"234c0b3b-6a8f-4373-8f04-96d262002c72","ip":"::ffff:127.0.0.1","status":200,"durationMs":1}
+PASS src/tests/multi_tenant.integration.test.js
+  Multi-Tenant Isolation Tests
+    ÔêÜ User from Company A should ONLY query Company A data (17 ms)
+    ÔêÜ User from Company B should ONLY query Company B data (4 ms)
+    ÔêÜ User A trying to access User B endpoints directly should be 
+blocked/scoped (4 ms)
+    ÔêÜ Employee viewing Dashboard stats should be restricted to their 
+own ID (4 ms)
+
+PASS src/tests/minimal_import.test.js
+  Import Test
+    ÔêÜ Can import app (252 ms)
+
+PASS src/tests/contract/agent_contract.test.js
+  Agent <-> Backend Contract
+    ÔêÜ should accept a perfectly valid payload (5 ms)
+    ÔêÜ should reject payload missing companyId (2 ms)
+    ÔêÜ should reject invalid data types (cpu_usage string) (1 ms)
+    ÔêÜ should allow optional fields to be missing
+
+PASS src/tests/telemetry.test.js
+  Telemetry Controller - Comprehensive Tests
+    ÔêÜ should ingest valid payload and update device (4 ms)
+    ÔêÜ should trigger alert when risk score exceeds threshold (2 ms)
+    ÔêÜ should deduplicate alerts during cooldown (1 ms)
+
+PASS src/tests/auth.test.js
+  Auth Middleware Security Tests
+    requireAgentAuth (API Key)
+      ÔêÜ should block requests without x-api-key (3 ms)
+      ÔêÜ should block requests with unknown company
+      ÔêÜ should allow valid agent key
+      ÔêÜ should block mismatched agent key (1 ms)
+    authMiddleware (JWT)
+      ÔêÜ should block missing Authorization header (1 ms)
+      ÔêÜ should accept valid JWT and set req.user (1 ms)
+      ÔêÜ should block invalid JWT
+    requireRole (RBAC)
+      ÔêÜ should allow SUPERADMIN to anything
+      ÔêÜ should allow exact role match (1 ms)
+      ÔêÜ should block insufficient role
+    resolveCompanyScope
+      ÔêÜ should allow SUPERADMIN to view any company (1 ms)
+      ÔêÜ should force ADMIN to view only their company
+      ÔêÜ should force USER to view only their company (1 ms)
+
+PASS src/tests/teams.test.js
+  Teams Integration (Adaptive Cards)
+    ÔêÜ should generate a valid Adaptive Card payload for High Severity 
+alert (4 ms)
+    ÔêÜ should use Warning color for Medium severity
+
+PASS src/services/riskEngine.test.js
+  Risk Engine Unit Tests (Full Suite)
+    ÔêÜ Should detect Tor IP 185.220.101.5 as Risky Category (3 ms)
+    ÔêÜ Should detect suspicious process volume (1 ms)
+    ÔêÜ Should handle 100 iterations (Stress Test) (13 ms)
+
+PASS src/tests/attendance.test.js
+  Attendance Alerts Logic
+    ÔêÜ Should trigger Late Arrival if first seen > start + tolerance (4 
+ms)
+    ÔêÜ Should NOT trigger Late Arrival if seen within tolerance (1 ms)
+    ÔêÜ Should NOT trigger Late Arrival if previously seen today (1 ms)
+    ÔêÜ Should trigger Extended Lunch if gap > duration + tolerance (1 ms)
+    ÔêÜ Should NOT trigger Extended Lunch if gap is small (1 ms)
+
+PASS src/tests/simple.test.js
+  Simple Test
+    ÔêÜ it works (4 ms)
+
+FAIL src/tests/onboarding_fix.test.js
+  ÔùÅ Test suite failed to run
+
+    SyntaxError: The requested module '../services/alertService.js' does 
+not provide an export named 'deliverPasswordResetEmail'
+
+    [0m [90m 60 |[39m
+     [90m 61 |[39m [90m// IMPORT APP LAST[39m
+    [31m[1m>[22m[39m[90m 62 |[39m [36mconst[39m { 
+[36mdefault[39m[33m:[39m app } [33m=[39m [36mawait[39m 
+[36mimport[39m([32m'../app.js'[39m)[33m;[39m
+     [90m    |[39m                          [31m[1m^[22m[39m
+     [90m 63 |[39m
+     [90m 64 |[39m describe([32m'Onboarding Flow Integration 
+(Fixed)'[39m[33m,[39m () [33m=>[39m {
+     [90m 65 |[39m[0m
+
+      at Runtime.linkAndEvaluateModule 
+(node_modules/jest-runtime/build/index.js:684:5)
+      at src/tests/onboarding_fix.test.js:62:26
+
+FAIL src/tests/complete_onboarding.integration.test.js
+  ÔùÅ Test suite failed to run
+
+    Cannot find module '../middleware/authMiddleware.js' from 
+'src/tests/complete_onboarding.integration.test.js'
+
+    [0m [90m 31 |[39m }))[33m;[39m
+     [90m 32 |[39m
+    [31m[1m>[22m[39m[90m 33 |[39m [36mawait[39m jest[33m.[39muns
+table_mockModule([32m'../middleware/authMiddleware.js'[39m[33m,[39m 
+() [33m=>[39m ({
+     [90m    |[39m            [31m[1m^[22m[39m
+     [90m 34 |[39m     authMiddleware[33m:[39m (req[33m,[39m 
+res[33m,[39m next) [33m=>[39m {
+     [90m 35 |[39m         [36mif[39m (currentUser) {
+     [90m 36 |[39m             req[33m.[39muser [33m=[39m 
+currentUser[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError 
+(node_modules/jest-resolve/build/index.js:863:11)
+      at src/tests/complete_onboarding.integration.test.js:33:12
+
+Test Suites: 4 failed, 14 passed, 18 total
+Tests:       2 failed, 67 passed, 69 total
+Snapshots:   0 total
+Time:        6.825 s, estimated 8 s
+Ran all test suites.
+npm verbose cwd C:\Users\edu\Documents\trabajos AGILIZAPRO\trabajos 
+oficiales\SecureGuard\backend
+npm verbose os Windows_NT 10.0.26100
+npm verbose node v22.20.0
+npm verbose npm  v11.6.2
+npm verbose exit 1
+npm verbose code 1
